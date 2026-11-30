@@ -30,6 +30,74 @@ class Admin {
 	);
 
 	/**
+	 * Query arg carrying the recommendation id in recommendation campaign links.
+	 *
+	 * @var string
+	 */
+	const RECOMMENDATION_QUERY_ARG = 'r_id';
+
+	/**
+	 * Decoded response of the recommendation request, null when none was made.
+	 *
+	 * @var array|null
+	 */
+	private $recommendation = null;
+
+	/**
+	 * Fetch the recommendation referenced by the `r_id` query arg, if present.
+	 *
+	 * @since  2.0.1
+	 *
+	 * @return void
+	 */
+	public function load_recommendation() {
+		// phpcs:ignore WordPress.Security.NonceVerification.Recommended
+		if ( empty( $_GET[ self::RECOMMENDATION_QUERY_ARG ] ) ) {
+			return;
+		}
+
+		if ( wp_doing_ajax() || ! Helper::can_use_agent() ) {
+			return;
+		}
+
+		// phpcs:ignore WordPress.Security.NonceVerification.Recommended
+		$recommendation_id = sanitize_text_field( wp_unslash( $_GET[ self::RECOMMENDATION_QUERY_ARG ] ) );
+
+		if ( ! wp_is_uuid( $recommendation_id ) ) {
+			return;
+		}
+
+		$auth_token = Helper::generate_ai_studio_token();
+
+		if ( empty( $auth_token ) ) {
+			return;
+		}
+
+		$hostname = Helper::is_staging_environment()
+			? 'https://api.staging.studio.siteground.ai'
+			: 'https://api.studio.siteground.ai';
+
+		$response = wp_remote_get(
+			$hostname . '/api/v1/wp/recommendations/' . rawurlencode( $recommendation_id ),
+			array(
+				'headers' => array(
+					'Authorization' => 'Bearer ' . $auth_token,
+				),
+			)
+		);
+
+		if ( is_wp_error( $response ) ) {
+			return;
+		}
+
+		$body = json_decode( wp_remote_retrieve_body( $response ), true );
+
+		if ( is_array( $body ) ) {
+			$this->recommendation = $body;
+		}
+	}
+
+	/**
 	 * Get the translated menu titles of the subpages.
 	 *
 	 * @since  1.3.3
@@ -259,6 +327,12 @@ class Admin {
 				delete_option( 'sg_ai_studio_force_open_chat' );
 			}
 
+			// Open the chat when landing from a recommendation link, so the recommendation
+			// (or its "no longer available" state) is shown straight away.
+			if ( null !== $this->recommendation ) {
+				$force_open_chat = true;
+			}
+
 			// Localize the script with necessary data.
 			$localized_data = array(
 				'config'       => array(
@@ -337,6 +411,11 @@ class Admin {
 			// Only expose page_context when the current page could be determined.
 			if ( null !== $page_context ) {
 				$localized_data['config']['page_context'] = $page_context;
+			}
+
+			// Only expose the recommendation when one was requested via the URL.
+			if ( null !== $this->recommendation ) {
+				$localized_data['config']['recommendation'] = $this->recommendation;
 			}
 
 			wp_localize_script(

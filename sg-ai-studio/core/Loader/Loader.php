@@ -139,6 +139,7 @@ class Loader {
 		add_action( 'admin_print_styles', array( $this->admin, 'admin_print_styles' ) );
 		// Register settings.
 		add_action( 'admin_init', array( $this->admin, 'register_settings' ) );
+		add_action( 'admin_init', array( $this->admin, 'load_recommendation' ), 1 );
 		// Add floating chat widget to admin footer.
 		add_action( 'admin_print_footer_scripts', array( $this->admin, 'add_floating_chat' ), 9 );
 	}
