@@ -1001,10 +1001,10 @@
         "Produit mis à jour : %1$s (ID produit : %2$d)"
     ],
     "Prompt cannot be empty": [
-        "L'invite ne peut pas être vide."
+        "Le prompt ne peut pas être vide."
     ],
     "Prompt is required.": [
-        "Une réponse est requise."
+        "Le prompt est requis."
     ],
     "Provider connected status has been updated successfully.": [
         "L'état de connexion au fournisseur a été mis à jour avec succès."
@@ -1046,7 +1046,7 @@
         "Effectuez un audit SEO complet de mon site"
     ],
     "Run bulk actions with one prompt": [
-        "Exécutez des actions groupées avec une seule invite"
+        "Exécutez des actions groupées avec un seul prompt"
     ],
     "save": [
         "sauvegarder"
@@ -1527,5 +1527,23 @@
     ],
     "Working": [
         "Traitement en cours"
+    ],
+    "Attach files": [
+        "Joindre des fichiers"
+    ],
+    "Cannot attach more than %(max)d files": [
+        "Vous ne pouvez pas joindre plus de %(max)d fichiers"
+    ],
+    "Prompt": [
+        "Prompt"
+    ],
+    "Remove file": [
+        "Supprimer le fichier"
+    ],
+    "Some files failed to upload. Retry or remove them before sending.": [
+        "Certains fichiers n'ont pas pu être téléversés. Réessayez ou supprimez-les avant l'envoi."
+    ],
+    "The AI Agent chat is not available on this page. Please reload and try again.": [
+        "Le chat de l'AI Agent n'est pas disponible sur cette page. Veuillez recharger la page et réessayer."
     ]
 }

@@ -1734,7 +1734,7 @@ msgstr "Il prompt non può essere vuoto"
 #: /chroot/plugins/sg-ai-studio/core/Rest/Gutenberg.php:273
 #: /chroot/plugins/sg-ai-studio/core/Rest/Gutenberg.php:380
 msgid "Prompt is required."
-msgstr "È richiesta tempestività."
+msgstr "Il prompt è obbligatorio."
 
 #: /chroot/plugins/sg-ai-studio/core/Rest/Settings_Page.php:403
 msgid "Provider connected status has been updated successfully."
@@ -1797,7 +1797,7 @@ msgstr "Esegui un’analisi SEO completa del mio sito"
 
 #: /chroot/plugins/sg-ai-studio/assets/react-strings.php:142
 msgid "Run bulk actions with one prompt"
-msgstr "Esegui azioni in blocco con un solo comando"
+msgstr "Esegui azioni in blocco con un solo prompt"
 
 #: /chroot/plugins/sg-ai-studio/assets/react-strings.php:192
 msgid "save"
@@ -2526,3 +2526,21 @@ msgstr "Scrivi la tua risposta"
 
 msgid "Working"
 msgstr "Sto lavorando"
+
+msgid "Attach files"
+msgstr "Allega file"
+
+msgid "Cannot attach more than %(max)d files"
+msgstr "Non puoi allegare più di %(max)d file"
+
+msgid "Prompt"
+msgstr "Prompt"
+
+msgid "Remove file"
+msgstr "Rimuovi file"
+
+msgid "Some files failed to upload. Retry or remove them before sending."
+msgstr "Non è stato possibile caricare alcuni file. Riprova o rimuovili prima di inviare."
+
+msgid "The AI Agent chat is not available on this page. Please reload and try again."
+msgstr "La chat dell'AI Agent non è disponibile in questa pagina. Ricarica e riprova."

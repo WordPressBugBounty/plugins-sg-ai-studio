@@ -2429,3 +2429,21 @@ msgstr ""
 
 msgid "Working"
 msgstr ""
+
+msgid "Attach files"
+msgstr ""
+
+msgid "Cannot attach more than %(max)d files"
+msgstr ""
+
+msgid "Prompt"
+msgstr ""
+
+msgid "Remove file"
+msgstr ""
+
+msgid "Some files failed to upload. Retry or remove them before sending."
+msgstr ""
+
+msgid "The AI Agent chat is not available on this page. Please reload and try again."
+msgstr ""

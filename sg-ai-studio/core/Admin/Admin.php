@@ -249,10 +249,12 @@ class Admin {
 						'rest_base'     => rtrim( esc_url_raw( rest_url() ), '/' ),
 						'localeSlug'    => join( '-', explode( '_', \get_user_locale() ) ),
 						'locale'        => $i18n_service->get_i18n_data_json(),
+						'is_staging'       => Helper::is_staging_environment(),
 						'wp_nonce'      => wp_create_nonce( 'wp_rest' ),
 						'assetsPath'    => SG_AI_Studio\URL . '/assets/',
 						'is_siteground' => \SG_AI_Studio\Helper\Helper::is_siteground(),
 						'wp_version'    => $wp_version,
+						'quickActions'  => Helper::get_quick_actions(),
 					),
 					'page'         => $current_page,
 					'domElementId' => 'wp-ai-studio-admin-container',
@@ -353,56 +355,7 @@ class Admin {
 					'chat_bubble_admin_hidden' => (bool) get_option( 'sg_ai_studio_chat_bubble_admin_hidden', false ),
 					'defaultDisplayMode'      => get_option( 'sg_ai_studio_chat_display_mode_admin', 'popover' ),
 					'chatSource'       => 'wp_admin_chatbox',
-					'quickActions'     => array(
-						'categories'   => array(
-							array(
-								'type'  => 'most-popular',
-								'title' => __( 'Most Popular', 'sg-ai-studio' ),
-								'icon'  => 'star',
-							),
-							array(
-								'type'  => 'create-and-manage-content',
-								'title' => __( 'Create & Manage Content', 'sg-ai-studio' ),
-								'icon'  => 'edit_square',
-							),
-							array(
-								'type'  => 'optimize-and-protect',
-								'title' => __( 'Optimize & Protect', 'sg-ai-studio' ),
-								'icon'  => 'trending_up',
-							),
-							array(
-								'type'  => 'store',
-								'title' => __( 'Store', 'sg-ai-studio' ),
-								'icon'  => 'shopping_cart',
-							),
-						),
-						'actions'      => array(
-							'most-popular'        => array(
-								__( 'Write an SEO-friendly blog post with AI images and headings', 'sg-ai-studio' ),
-								__( 'Run a full SEO audit of my site', 'sg-ai-studio' ),
-								__( 'Speed up my site automatically (with SiteGround Speed Optimizer)', 'sg-ai-studio' ),
-							),
-							'create-and-manage-content' => array(
-								__( 'Create a new page from scratch (with Gutenberg building blocks)', 'sg-ai-studio' ),
-								__( 'Improve an existing post - rewrite for SEO and readability', 'sg-ai-studio' ),
-								__( 'Create 10 blog post title ideas', 'sg-ai-studio' ),
-								__( 'Clean up my site - remove sample pages and spam comments', 'sg-ai-studio' ),
-							),
-							'optimize-and-protect'   => array(
-								__( 'Speed - Optimize site performance (caching, images, CSS via SiteGround Speed Optimizer)', 'sg-ai-studio' ),
-								__( 'Secure my site - Apply recommended security hardening (via Security Optimizer)', 'sg-ai-studio' ),
-								__( 'Update my site, plugins and themes', 'sg-ai-studio' ),
-								__( 'Run a full SEO audit of my site', 'sg-ai-studio' ),
-							),
-							'store'        => array(
-								__( 'Generate sales report for last week including best selling products', 'sg-ai-studio' ),
-								__( 'Show pending orders and help me process them', 'sg-ai-studio' ),
-								__( 'Create a discount coupon', 'sg-ai-studio' ),
-								__( 'Generate product descriptions (for WooCommerce)', 'sg-ai-studio' ),
-							),
-						),
-						'actionsTitle' => __( 'Suggested actions', 'sg-ai-studio' ),
-					),
+					'quickActions'     => Helper::get_quick_actions(),
 				),
 				'page'         => 'chat',
 				'domElementId' => 'wp-ai-studio-container',
@@ -522,6 +475,9 @@ class Admin {
 		);
 		?>
 		<div id="wp-ai-studio-admin-container" class="sg-ai-admin <?php echo empty( $api_key ) ? 'no-api-key' : ''; ?>"></div>
+		<style>
+			.auto-fold #wpcontent { padding-left: 0 !important; }
+		</style>
 		<?php
 	}
 

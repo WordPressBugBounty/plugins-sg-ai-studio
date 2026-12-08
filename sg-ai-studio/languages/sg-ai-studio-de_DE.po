@@ -1719,12 +1719,12 @@ msgstr "Produkt aktualisiert: %1$s (Produkt-ID: %2$d)"
 
 #: /chroot/plugins/sg-ai-studio/core/Rest/Rest.php:493
 msgid "Prompt cannot be empty"
-msgstr "Die Eingabeaufforderung darf nicht leer sein."
+msgstr "Der Prompt darf nicht leer sein."
 
 #: /chroot/plugins/sg-ai-studio/core/Rest/Gutenberg.php:273
 #: /chroot/plugins/sg-ai-studio/core/Rest/Gutenberg.php:380
 msgid "Prompt is required."
-msgstr "Schnelle Antwort ist erforderlich."
+msgstr "Ein Prompt ist erforderlich."
 
 #: /chroot/plugins/sg-ai-studio/core/Rest/Settings_Page.php:403
 msgid "Provider connected status has been updated successfully."
@@ -1787,7 +1787,7 @@ msgstr "Führen Sie ein vollständiges SEO-Audit meiner Website durch"
 
 #: /chroot/plugins/sg-ai-studio/assets/react-strings.php:142
 msgid "Run bulk actions with one prompt"
-msgstr "Führen Sie Massenaktionen mit einer einzigen Eingabeaufforderung aus."
+msgstr "Führen Sie Massenaktionen mit einem einzigen Prompt aus."
 
 #: /chroot/plugins/sg-ai-studio/assets/react-strings.php:192
 msgid "save"
@@ -2508,3 +2508,21 @@ msgstr "Eigene Antwort eingeben"
 
 msgid "Working"
 msgstr "Arbeitet"
+
+msgid "Attach files"
+msgstr "Dateien anhängen"
+
+msgid "Cannot attach more than %(max)d files"
+msgstr "Sie können nicht mehr als %(max)d Dateien anhängen"
+
+msgid "Prompt"
+msgstr "Prompt"
+
+msgid "Remove file"
+msgstr "Datei entfernen"
+
+msgid "Some files failed to upload. Retry or remove them before sending."
+msgstr "Einige Dateien konnten nicht hochgeladen werden. Versuchen Sie es erneut oder entfernen Sie sie vor dem Senden."
+
+msgid "The AI Agent chat is not available on this page. Please reload and try again."
+msgstr "Der AI Agent-Chat ist auf dieser Seite nicht verfügbar. Bitte laden Sie die Seite neu und versuchen Sie es erneut."

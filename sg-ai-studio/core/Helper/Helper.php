@@ -480,6 +480,66 @@ class Helper {
 	}
 
 	/**
+	 * Quick action categories and prompts shown in the chat and dashboard.
+	 *
+	 * @since 2.0.2
+	 *
+	 * @return array{categories: array, actions: array, actionsTitle: string}
+	 */
+	public static function get_quick_actions() {
+		return array(
+			'categories'   => array(
+				array(
+					'type'  => 'most-popular',
+					'title' => __( 'Most Popular', 'sg-ai-studio' ),
+					'icon'  => 'star',
+				),
+				array(
+					'type'  => 'create-and-manage-content',
+					'title' => __( 'Create & Manage Content', 'sg-ai-studio' ),
+					'icon'  => 'edit_square',
+				),
+				array(
+					'type'  => 'optimize-and-protect',
+					'title' => __( 'Optimize & Protect', 'sg-ai-studio' ),
+					'icon'  => 'trending_up',
+				),
+				array(
+					'type'  => 'store',
+					'title' => __( 'Store', 'sg-ai-studio' ),
+					'icon'  => 'shopping_cart',
+				),
+			),
+			'actions'      => array(
+				'most-popular'        => array(
+					__( 'Write an SEO-friendly blog post with AI images and headings', 'sg-ai-studio' ),
+					__( 'Run a full SEO audit of my site', 'sg-ai-studio' ),
+					__( 'Speed up my site automatically (with SiteGround Speed Optimizer)', 'sg-ai-studio' ),
+				),
+				'create-and-manage-content' => array(
+					__( 'Create a new page from scratch (with Gutenberg building blocks)', 'sg-ai-studio' ),
+					__( 'Improve an existing post - rewrite for SEO and readability', 'sg-ai-studio' ),
+					__( 'Create 10 blog post title ideas', 'sg-ai-studio' ),
+					__( 'Clean up my site - remove sample pages and spam comments', 'sg-ai-studio' ),
+				),
+				'optimize-and-protect'   => array(
+					__( 'Speed - Optimize site performance (caching, images, CSS via SiteGround Speed Optimizer)', 'sg-ai-studio' ),
+					__( 'Secure my site - Apply recommended security hardening (via Security Optimizer)', 'sg-ai-studio' ),
+					__( 'Update my site, plugins and themes', 'sg-ai-studio' ),
+					__( 'Run a full SEO audit of my site', 'sg-ai-studio' ),
+				),
+				'store'        => array(
+					__( 'Generate sales report for last week including best selling products', 'sg-ai-studio' ),
+					__( 'Show pending orders and help me process them', 'sg-ai-studio' ),
+					__( 'Create a discount coupon', 'sg-ai-studio' ),
+					__( 'Generate product descriptions (for WooCommerce)', 'sg-ai-studio' ),
+				),
+			),
+			'actionsTitle' => __( 'Suggested actions', 'sg-ai-studio' ),
+		);
+	}
+
+	/**
 	 * Capabilities relevant to the agent surface.
 	 *
 	 * @since 1.3.0

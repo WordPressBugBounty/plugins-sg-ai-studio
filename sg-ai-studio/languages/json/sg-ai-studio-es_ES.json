@@ -1001,10 +1001,10 @@
         "Producto actualizado: %1$s (ID del producto: %2$d)"
     ],
     "Prompt cannot be empty": [
-        "El campo de solicitud no puede estar vacío."
+        "El prompt no puede estar vacío."
     ],
     "Prompt is required.": [
-        "Se requiere prontitud."
+        "El prompt es obligatorio."
     ],
     "Provider connected status has been updated successfully.": [
         "El estado de conexión con el proveedor se ha actualizado correctamente."
@@ -1046,7 +1046,7 @@
         "Realiza una auditoría SEO completa de mi sitio"
     ],
     "Run bulk actions with one prompt": [
-        "Ejecuta acciones masivas con una sola solicitud."
+        "Ejecuta acciones masivas con un solo prompt."
     ],
     "save": [
         "ahorrar"
@@ -1527,5 +1527,23 @@
     ],
     "Working": [
         "Trabajando"
+    ],
+    "Attach files": [
+        "Adjuntar archivos"
+    ],
+    "Cannot attach more than %(max)d files": [
+        "No puedes adjuntar más de %(max)d archivos"
+    ],
+    "Prompt": [
+        "Prompt"
+    ],
+    "Remove file": [
+        "Eliminar archivo"
+    ],
+    "Some files failed to upload. Retry or remove them before sending.": [
+        "No se pudieron subir algunos archivos. Vuelve a intentarlo o elimínalos antes de enviar."
+    ],
+    "The AI Agent chat is not available on this page. Please reload and try again.": [
+        "El chat del AI Agent no está disponible en esta página. Vuelve a cargarla e inténtalo de nuevo."
     ]
 }

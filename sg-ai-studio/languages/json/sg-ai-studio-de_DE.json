@@ -1001,10 +1001,10 @@
         "Produkt aktualisiert: %1$s (Produkt-ID: %2$d)"
     ],
     "Prompt cannot be empty": [
-        "Die Eingabeaufforderung darf nicht leer sein."
+        "Der Prompt darf nicht leer sein."
     ],
     "Prompt is required.": [
-        "Schnelle Antwort ist erforderlich."
+        "Ein Prompt ist erforderlich."
     ],
     "Provider connected status has been updated successfully.": [
         "Der Verbindungsstatus des Anbieters wurde erfolgreich aktualisiert."
@@ -1046,7 +1046,7 @@
         "Führen Sie ein vollständiges SEO-Audit meiner Website durch"
     ],
     "Run bulk actions with one prompt": [
-        "Führen Sie Massenaktionen mit einer einzigen Eingabeaufforderung aus."
+        "Führen Sie Massenaktionen mit einem einzigen Prompt aus."
     ],
     "save": [
         "speichern"
@@ -1527,5 +1527,23 @@
     ],
     "Working": [
         "Arbeitet"
+    ],
+    "Attach files": [
+        "Dateien anhängen"
+    ],
+    "Cannot attach more than %(max)d files": [
+        "Sie können nicht mehr als %(max)d Dateien anhängen"
+    ],
+    "Prompt": [
+        "Prompt"
+    ],
+    "Remove file": [
+        "Datei entfernen"
+    ],
+    "Some files failed to upload. Retry or remove them before sending.": [
+        "Einige Dateien konnten nicht hochgeladen werden. Versuchen Sie es erneut oder entfernen Sie sie vor dem Senden."
+    ],
+    "The AI Agent chat is not available on this page. Please reload and try again.": [
+        "Der AI Agent-Chat ist auf dieser Seite nicht verfügbar. Bitte laden Sie die Seite neu und versuchen Sie es erneut."
     ]
 }

@@ -1004,7 +1004,7 @@
         "Il prompt non può essere vuoto"
     ],
     "Prompt is required.": [
-        "È richiesta tempestività."
+        "Il prompt è obbligatorio."
     ],
     "Provider connected status has been updated successfully.": [
         "Lo stato di connessione al provider è stato aggiornato correttamente."
@@ -1046,7 +1046,7 @@
         "Esegui un’analisi SEO completa del mio sito"
     ],
     "Run bulk actions with one prompt": [
-        "Esegui azioni in blocco con un solo comando"
+        "Esegui azioni in blocco con un solo prompt"
     ],
     "save": [
         "salva"
@@ -1527,5 +1527,23 @@
     ],
     "Working": [
         "Sto lavorando"
+    ],
+    "Attach files": [
+        "Allega file"
+    ],
+    "Cannot attach more than %(max)d files": [
+        "Non puoi allegare più di %(max)d file"
+    ],
+    "Prompt": [
+        "Prompt"
+    ],
+    "Remove file": [
+        "Rimuovi file"
+    ],
+    "Some files failed to upload. Retry or remove them before sending.": [
+        "Non è stato possibile caricare alcuni file. Riprova o rimuovili prima di inviare."
+    ],
+    "The AI Agent chat is not available on this page. Please reload and try again.": [
+        "La chat dell'AI Agent non è disponibile in questa pagina. Ricarica e riprova."
     ]
 }

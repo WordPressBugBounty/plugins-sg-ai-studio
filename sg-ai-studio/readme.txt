@@ -3,7 +3,7 @@ Contributors: Hristo Sg, siteground, sstoqnov, stoyangeorgiev, elenachavdarova, 
 Tags: agent, AI, chatbot, woocommerce, SiteGround
 Requires at least: 5.0
 Tested up to: 7.1
-Stable tag: 2.0.1
+Stable tag: 2.0.2
 Requires PHP: 7.4
 License: GPLv3
 License URI: http://www.gnu.org/licenses/gpl-3.0.html
@@ -116,6 +116,12 @@ Service provider: SiteGround. [Terms of Service](https://www.siteground.com/view
 3. Update all plugins on every connected site from one chat in AI Studio.
 
 == Changelog ==
+= 2.0.2 =
+Release Date Dec 7th, 2026
+
+New: Ask box on the AI Agent dashboard
+Full-screen chat input now clears after a message is sent
+
 = 2.0.1 =
 Release Date: Nov 30th, 2026
 
