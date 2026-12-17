@@ -3,7 +3,7 @@ Contributors: Hristo Sg, siteground, sstoqnov, stoyangeorgiev, elenachavdarova, 
 Tags: agent, AI, chatbot, woocommerce, SiteGround
 Requires at least: 5.0
 Tested up to: 7.1
-Stable tag: 2.0.3
+Stable tag: 2.0.5
 Requires PHP: 7.4
 License: GPLv3
 License URI: http://www.gnu.org/licenses/gpl-3.0.html
@@ -116,6 +116,27 @@ Service provider: SiteGround. [Terms of Service](https://www.siteground.com/view
 3. Update all plugins on every connected site from one chat in AI Studio.
 
 == Changelog ==
+= 2.0.5 =
+Release Date: Dec 17th, 2026
+
+* Improved continuous AI Editing
+
+= 2.0.4 =
+Release Date: Dec 17th, 2026
+
+* New: AI Editing in Gutenberg - the AI Agent works next to the canvas and edits the block you select
+* New: AI Edit row action in Pages and Posts
+* New: AI Editing card on the AI Agent dashboard
+* New: Contextual suggestions for the selected block 
+* New: AI changes apply live to the selected block in the editor, with native undo - nothing is saved until you click Save
+* New: Continue editing after AI Site Generation - the generation summary is passed to the agent, with one-time post-generation suggestions
+* New: Delete product tags and custom taxonomy terms
+* Batch create and update for posts, pages, media, products and orders now return the created items
+* Product tag lookup fix
+* Chat history now shows all chats for the site
+* "Response still in progress" dialog no longer hidden behind the chat
+* Dashboard chat fixes - chat can be resumed after minimizing, long-running tasks keep running
+
 = 2.0.3 =
 Release Date Dec 8th, 2026
 

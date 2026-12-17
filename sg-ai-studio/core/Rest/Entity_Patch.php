@@ -133,8 +133,7 @@ class Entity_Patch {
 			);
 		}
 
-		// 4. Parse blocks.
-		$blocks = parse_blocks( $content );
+		$blocks = $this->strip_whitespace_blocks( parse_blocks( $content ) );
 
 		// 5. Apply operations atomically. Nothing is persisted if any operation
 		// fails; the failure is returned structured so the caller can correct it.
@@ -155,11 +154,7 @@ class Entity_Patch {
 		}
 
 		// 6. Serialize and persist.
-		$new_content = '';
-		foreach ( $blocks as $block ) {
-			$new_content .= serialize_block( $block );
-		}
-		$new_content = trim( $new_content );
+		$new_content = trim( implode( "\n\n", array_map( 'serialize_block', $blocks ) ) );
 
 		$update_result = $this->persist_entity( $type, $id, $new_content );
 
@@ -221,6 +216,27 @@ class Entity_Patch {
 				'data'    => $data,
 			),
 			200
+		);
+	}
+
+	/**
+	 * Drop whitespace-only freeform blocks from the top level of a parsed tree
+	 *
+	 * Freeform blocks carrying real content (classic HTML) are kept so they are
+	 * not lost on save. Nested levels never contain whitespace blocks: inside a
+	 * parent, parse_blocks() keeps whitespace in innerContent instead.
+	 *
+	 * @param array $blocks Output of parse_blocks().
+	 * @return array Re-indexed top-level blocks.
+	 */
+	private function strip_whitespace_blocks( $blocks ) {
+		return array_values(
+			array_filter(
+				$blocks,
+				static function ( $block ) {
+					return ! empty( $block['blockName'] ) || '' !== trim( (string) $block['innerHTML'] );
+				}
+			)
 		);
 	}
 

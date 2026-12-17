@@ -238,6 +238,58 @@ trait Taxonomy_Support {
 	}
 
 	/**
+	 * Get the default term ID of a taxonomy, if it has one.
+	 *
+	 * Three separate options hold this and core only knows about two of them.
+	 * `wp_delete_term()` protects the default of `category` and of any taxonomy
+	 * registered with a `default_term`, but WooCommerce keeps the default product
+	 * category in its own `default_product_cat` option without registering it as a
+	 * core default, so core would delete it without complaint. All three are
+	 * checked here so every caller gets the same answer.
+	 *
+	 * @param string $taxonomy Taxonomy slug.
+	 * @return int The default term ID, or 0 when the taxonomy has no default.
+	 */
+	protected function get_default_term_id( $taxonomy ) {
+		if ( 'category' === $taxonomy ) {
+			return (int) get_option( 'default_category' );
+		}
+
+		if ( 'product_cat' === $taxonomy ) {
+			return (int) get_option( 'default_product_cat' );
+		}
+
+		$taxonomy_object = get_taxonomy( $taxonomy );
+
+		if ( $taxonomy_object && ! empty( $taxonomy_object->default_term ) ) {
+			return (int) get_option( 'default_term_' . $taxonomy );
+		}
+
+		return 0;
+	}
+
+	/**
+	 * Whether a term is the default term of its taxonomy.
+	 *
+	 * WooCommerce writes a term_taxonomy_id into `default_product_cat` while its
+	 * own admin compares that option against a term_id. The two match on an
+	 * ordinary site but need not, so both are accepted: a false positive only
+	 * refuses one deletion, a false negative deletes the default category.
+	 *
+	 * @param WP_Term $term Term object.
+	 * @return bool True when the term is its taxonomy's default.
+	 */
+	protected function is_default_term( $term ) {
+		$default = $this->get_default_term_id( $term->taxonomy );
+
+		if ( $default <= 0 ) {
+			return false;
+		}
+
+		return $default === (int) $term->term_id || $default === (int) $term->term_taxonomy_id;
+	}
+
+	/**
 	 * Validate a proposed parent term, guarding against circular references.
 	 *
 	 * Generalised from the category-only check so it works for any hierarchical

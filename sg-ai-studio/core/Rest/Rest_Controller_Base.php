@@ -32,55 +32,6 @@ abstract class Rest_Controller_Base {
 	}
 
 	/**
-	 * Verify user has upload permissions and post ownership if applicable.
-	 *
-	 * Shared by every endpoint that can persist AI-generated images to the media
-	 * library, so the `upload_files` capability is enforced consistently.
-	 *
-	 * @param int $post_id Optional post ID to verify ownership.
-	 * @return true|\WP_REST_Response True if authorized, WP_REST_Response error otherwise.
-	 */
-	protected function verify_upload_authorization( $post_id = 0 ) {
-		// Check if user has upload_files capability.
-		if ( ! current_user_can( 'upload_files' ) ) {
-			return new \WP_REST_Response(
-				array(
-					'success' => false,
-					'message' => __( 'You do not have permission to upload files.', 'sg-ai-studio' ),
-				),
-				403
-			);
-		}
-
-		// If post_id is provided, verify user can edit that specific post.
-		if ( $post_id > 0 ) {
-			$post = get_post( $post_id );
-
-			if ( ! $post ) {
-				return new \WP_REST_Response(
-					array(
-						'success' => false,
-						'message' => __( 'Invalid post ID.', 'sg-ai-studio' ),
-					),
-					404
-				);
-			}
-
-			if ( ! current_user_can( 'edit_post', $post_id ) ) {
-				return new \WP_REST_Response(
-					array(
-						'success' => false,
-						'message' => __( 'You do not have permission to edit this post.', 'sg-ai-studio' ),
-					),
-					403
-				);
-			}
-		}
-
-		return true;
-	}
-
-	/**
 	 * Purge the site caches after a write.
 	 *
 	 * Wraps the SiteGround Speed Optimizer purge when that plugin is active and
@@ -94,6 +45,54 @@ abstract class Rest_Controller_Base {
 		}
 
 		\wp_cache_flush();
+	}
+
+	/**
+	 * Strip the envelope from a create or update response so it can be reported as a batch item.
+	 *
+	 * Single-item write endpoints return a flat payload alongside a `success`
+	 * flag. Batch endpoints report success once for the whole request, so the
+	 * per-item flag is dropped and the rest of the payload is reused as is.
+	 *
+	 * @param \WP_REST_Response $response Response of a single-item create or update call.
+	 * @return array Item data, matching the single-item payload without the `success` flag.
+	 */
+	protected function get_batch_item_result( $response ) {
+		$data = $response->get_data();
+
+		if ( ! is_array( $data ) ) {
+			return $data;
+		}
+
+		unset( $data['success'] );
+
+		return $data;
+	}
+
+	/**
+	 * Normalize batch create and update errors into a list carrying the request index.
+	 *
+	 * Errors are collected keyed by the index of the item in the request, which
+	 * serializes as a JSON object as soon as one index is skipped. Reporting them
+	 * as a list with an explicit `index` keeps the response type stable and still
+	 * tells the caller which item failed.
+	 *
+	 * @param array $errors Errors keyed by request index.
+	 * @return array List of errors, each carrying its `index`.
+	 */
+	protected function get_batch_error_list( $errors ) {
+		$list = array();
+
+		foreach ( $errors as $index => $error ) {
+			$list[] = is_array( $error )
+				? array_merge( array( 'index' => $index ), $error )
+				: array(
+					'index'   => $index,
+					'message' => $error,
+				);
+		}
+
+		return $list;
 	}
 
 	/**

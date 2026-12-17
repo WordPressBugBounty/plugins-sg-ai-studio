@@ -2008,19 +2008,6 @@ class Products extends Rest_Controller_Base {
 	}
 
 	/**
-	 * Strip the envelope from a create or update response so it can be reported as a batch item.
-	 *
-	 * @param WP_REST_Response $response Response of create_product() or update_product().
-	 * @return array Item data.
-	 */
-	private function get_batch_item_result( $response ) {
-		$data = $response->get_data();
-		unset( $data['success'] );
-
-		return $data;
-	}
-
-	/**
 	 * Process batch delete operations
 	 *
 	 * @param array $ids Product IDs to delete.
@@ -2121,8 +2108,8 @@ class Products extends Rest_Controller_Base {
 					'update' => array_values( $update_result['results'] ),
 					'delete' => array_values( $delete_result['results'] ),
 					'errors' => array(
-						'create' => $create_result['errors'],
-						'update' => $update_result['errors'],
+						'create' => $this->get_batch_error_list( $create_result['errors'] ),
+						'update' => $this->get_batch_error_list( $update_result['errors'] ),
 						'delete' => $delete_result['errors'],
 					),
 				),

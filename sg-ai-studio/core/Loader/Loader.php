@@ -12,11 +12,10 @@ if ( ! defined( 'ABSPATH' ) ) {
 use SG_AI_Studio\Admin\Admin;
 use SG_AI_Studio\Frontend\Frontend;
 use SG_AI_Studio\Helper\Helper;
-use SG_AI_Studio\Blocks\BlocksManager;
 use SG_AI_Studio\Rest\Rest;
 use SG_AI_Studio\CLI\AI_Studio_CLI;
 use SG_AI_Studio\Activity_Log\Activity_Log;
-use SG_AI_Studio\Gutenberg\Gutenberg;
+use SG_AI_Studio\Site_Editor\Site_Editor;
 use SG_AI_Studio\Ai_Provider\Ai_Provider_Hooks;
 use SG_AI_Studio\Install_Service\Install_Service;
 use SG_AI_Studio\Vendor\SiteGround_i18n\i18n_Service;
@@ -40,13 +39,6 @@ class Loader {
 	public $frontend;
 
 	/**
-	 * BlocksManager class instance
-	 *
-	 * @var BlocksManager
-	 */
-	public $blocks;
-
-	/**
 	 * Rest class instance
 	 *
 	 * @var Rest
@@ -61,11 +53,11 @@ class Loader {
 	public $activity_log;
 
 	/**
-	 * Gutenberg class instance
+	 * AI Site Editor class instance
 	 *
-	 * @var Gutenberg
+	 * @var Site_Editor
 	 */
-	public $gutenberg;
+	public $site_editor;
 
 	/**
 	 * Helper class instance
@@ -101,10 +93,9 @@ class Loader {
 	public function __construct() {
 		$this->admin           = new Admin();
 		$this->frontend        = new Frontend();
-		$this->blocks          = new BlocksManager();
 		$this->rest            = new Rest();
 		$this->activity_log    = new Activity_Log();
-		$this->gutenberg       = new Gutenberg();
+		$this->site_editor     = new Site_Editor();
 		$this->helper          = new Helper();
 		$this->install_service = new Install_Service();
 		$this->i18n_service    = new i18n_Service( 'sg-ai-studio' );
@@ -112,7 +103,6 @@ class Loader {
 		$this->add_admin_hooks();
 		$this->add_frontend_hooks();
 		$this->add_activity_log_hooks();
-		$this->add_blocks_hooks();
 		$this->add_rest_hooks();
 		$this->add_gutenberg_hooks();
 		$this->add_cli_hooks();
@@ -173,17 +163,6 @@ class Loader {
 	}
 
 	/**
-	 * Register Gutenberg blocks hooks
-	 *
-	 * @since 1.0.0
-	 * @return void
-	 */
-	public function add_blocks_hooks() {
-		// Register blocks.
-		add_action( 'init', array( $this->blocks, 'register_blocks' ), 20 );
-	}
-
-	/**
 	 * Register REST API hooks
 	 *
 	 * @since 1.0.0
@@ -210,8 +189,12 @@ class Loader {
 			return;
 		}
 
-		// Enqueue Gutenberg editor assets.
-		add_action( 'enqueue_block_editor_assets', array( $this->gutenberg, 'enqueue_editor_assets' ) );
+		// Enqueue the AI Site Editor script in the block editor.
+		add_action( 'enqueue_block_editor_assets', array( $this->site_editor, 'enqueue_editor_assets' ) );
+
+		// Add the AI Edit row action to the Posts and Pages lists.
+		add_filter( 'post_row_actions', array( $this->site_editor, 'add_row_action' ), 10, 2 );
+		add_filter( 'page_row_actions', array( $this->site_editor, 'add_row_action' ), 10, 2 );
 	}
 
 	/**

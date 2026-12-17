@@ -1876,7 +1876,7 @@ class Orders extends Rest_Controller_Base {
 			if ( $response->is_error() || ! $response->get_data()['success'] ) {
 				$errors[ $key ] = $response->get_data();
 			} else {
-				$results[ $key ] = $response->get_data()['data'];
+				$results[ $key ] = $this->get_batch_item_result( $response );
 			}
 		}
 
@@ -1926,7 +1926,7 @@ class Orders extends Rest_Controller_Base {
 			if ( $response->is_error() || ! $response->get_data()['success'] ) {
 				$errors[ $key ] = $response->get_data();
 			} else {
-				$results[ $key ] = $response->get_data()['data'];
+				$results[ $key ] = $this->get_batch_item_result( $response );
 			}
 		}
 
@@ -2037,8 +2037,8 @@ class Orders extends Rest_Controller_Base {
 					'update' => array_values( $update_result['results'] ),
 					'delete' => array_values( $delete_result['results'] ),
 					'errors' => array(
-						'create' => $create_result['errors'],
-						'update' => $update_result['errors'],
+						'create' => $this->get_batch_error_list( $create_result['errors'] ),
+						'update' => $this->get_batch_error_list( $update_result['errors'] ),
 						'delete' => $delete_result['errors'],
 					),
 				),

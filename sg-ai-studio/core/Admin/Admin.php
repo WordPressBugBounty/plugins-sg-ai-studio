@@ -9,6 +9,8 @@ namespace SG_AI_Studio\Admin;
 
 use SG_AI_Studio;
 use SG_AI_Studio\Helper\Helper;
+use SG_AI_Studio\Site_Editor\Site_Editor;
+use SG_AI_Studio\Site_Editor\Site_Generation_Handoff;
 use SG_AI_Studio\Vendor\SiteGround_i18n\i18n_Service;
 
 /**
@@ -196,16 +198,6 @@ class Admin {
 				'default'           => '',
 			)
 		);
-
-		register_setting(
-			'sg_ai_studio_settings',
-			'sg_ai_studio_disable_gutenberg_actions',
-			array(
-				'type'              => 'boolean',
-				'sanitize_callback' => 'rest_sanitize_boolean',
-				'default'           => false,
-			)
-		);
 	}
 
 	/**
@@ -300,6 +292,13 @@ class Admin {
 				);
 			}
 
+			// --- AI EDIT WELCOME MESSAGE ---
+			// The AI Edit quick actions under it come from the block-actions route.
+			$site_editor = new Site_Editor();
+			if ( $site_editor->is_ai_edit_request() ) {
+				$welcome_message_string = __( '**Hi! What would you like to edit or improve?**', 'sg-ai-studio' );
+			}
+
 			// Check if we're on Gutenberg or Elementor editor.
 			$current_screen = get_current_screen();
 			$is_editor      = false;
@@ -356,7 +355,7 @@ class Admin {
 					'wp_version'    => $wp_version,
 					'chat_bubble_admin_hidden' => (bool) get_option( 'sg_ai_studio_chat_bubble_admin_hidden', false ),
 					'defaultDisplayMode'      => get_option( 'sg_ai_studio_chat_display_mode_admin', 'popover' ),
-					'chatSource'       => 'wp_admin_chatbox',
+					'chatSource'       => $site_editor->get_chat_source() ?? 'wp_admin_chatbox',
 					'quickActions'     => Helper::get_quick_actions(),
 				),
 				'page'         => 'chat',
@@ -373,6 +372,13 @@ class Admin {
 				$localized_data['config']['recommendation'] = $this->recommendation;
 			}
 
+			// On the first editor load after an AI site generation, start the chat with the
+			// handoff welcome_msg and handoff_notice, so they do not flicker in later.
+			$handoff_messages = $this->get_site_generation_handoff_messages( $page_context );
+			if ( null !== $handoff_messages ) {
+				$localized_data['config'] = array_merge( $localized_data['config'], $handoff_messages );
+			}
+
 			wp_localize_script(
 				'siteground-ai-studio-chat',
 				'WPAIStudioConfig',
@@ -381,6 +387,27 @@ class Admin {
 		}
 		wp_enqueue_media();
 
+	}
+
+	/**
+	 * Get the chat texts of the site generation handoff the editor was opened with.
+	 *
+	 * Only reads the handoff: the block actions request that serves the generation
+	 * summary is the one that marks it used.
+	 *
+	 * @param array|null $page_context Context of the current admin page.
+	 * @return array|null The welcome_msg and handoff_notice, or null when this load is not
+	 *                    a site generation handoff that is still to be served.
+	 */
+	private function get_site_generation_handoff_messages( $page_context ): ?array {
+		// phpcs:ignore WordPress.Security.NonceVerification.Recommended
+		$handoff = isset( $_GET[ Site_Generation_Handoff::QUERY_ARG ] ) ? sanitize_key( wp_unslash( $_GET[ Site_Generation_Handoff::QUERY_ARG ] ) ) : '';
+
+		if ( '' === $handoff || empty( $page_context['post_id'] ) ) {
+			return null;
+		}
+
+		return ( new Site_Generation_Handoff() )->get_pending_messages( $handoff, (int) $page_context['post_id'] );
 	}
 
 	/**

@@ -18,6 +18,8 @@ use SG_AI_Studio\Helper\Helper;
  * Handles REST API endpoints for WooCommerce category operations.
  */
 class WooCommerce_Categories extends Rest_Controller_Base {
+	use Taxonomy_Support;
+
 	/**
 	 * REST API base
 	 *
@@ -488,6 +490,18 @@ class WooCommerce_Categories extends Rest_Controller_Base {
 					'message' => __( 'Invalid WooCommerce category ID.', 'sg-ai-studio' ),
 				),
 				404
+			);
+		}
+
+		// WooCommerce keeps the default product category in its own option rather
+		// than as a core default term, so wp_delete_term() would delete it.
+		if ( $this->is_default_term( $category ) ) {
+			return new WP_REST_Response(
+				array(
+					'success' => false,
+					'message' => __( 'The default product category cannot be deleted. Please make a different category the default first.', 'sg-ai-studio' ),
+				),
+				403
 			);
 		}
 

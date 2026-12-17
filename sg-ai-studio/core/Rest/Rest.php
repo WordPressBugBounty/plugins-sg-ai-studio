@@ -25,9 +25,9 @@ use SG_AI_Studio\Rest\Orders;
 use SG_AI_Studio\Rest\Coupons;
 use SG_AI_Studio\Rest\Reports;
 use SG_AI_Studio\Rest\WooCommerce_Categories;
+use SG_AI_Studio\Rest\WooCommerce_Tags;
 use SG_AI_Studio\Rest\Activity_Log;
 use SG_AI_Studio\Rest\Core;
-use SG_AI_Studio\Rest\Gutenberg;
 use SG_AI_Studio\Rest\Post_Types;
 use SG_AI_Studio\Rest\Taxonomies;
 use SG_AI_Studio\Rest\Terms;
@@ -35,6 +35,7 @@ use SG_AI_Studio\Rest\Menus;
 use SG_AI_Studio\Rest\Site_Snapshot;
 use SG_AI_Studio\Rest\Entity;
 use SG_AI_Studio\Rest\Template_Parts;
+use SG_AI_Studio\Rest\Block_Actions;
 
 /**
  * Handles custom REST API endpoints.
@@ -161,6 +162,13 @@ class Rest extends Rest_Controller_Base {
 	private $woocommerce_categories;
 
 	/**
+	 * WooCommerce Tags API instance
+	 *
+	 * @var WooCommerce_Tags
+	 */
+	private $woocommerce_tags;
+
+	/**
 	 * Activity Log API instance
 	 *
 	 * @var Activity_Log
@@ -173,13 +181,6 @@ class Rest extends Rest_Controller_Base {
 	 * @var Core
 	 */
 	private $core;
-
-	/**
-	 * Gutenberg API instance
-	 *
-	 * @var Gutenberg
-	 */
-	private $gutenberg;
 
 	/**
 	 * Post Types API instance
@@ -231,6 +232,13 @@ class Rest extends Rest_Controller_Base {
 	private $template_parts;
 
 	/**
+	 * Block Actions API instance
+	 *
+	 * @var Block_Actions
+	 */
+	private $block_actions;
+
+	/**
 	 * Constructor
 	 */
 	public function __construct() {
@@ -247,7 +255,6 @@ class Rest extends Rest_Controller_Base {
 		$this->settings      = new Settings();
 		$this->settings_page = new Settings_Page();
 		$this->core          = new Core();
-		$this->gutenberg     = new Gutenberg();
 		$this->post_types    = new Post_Types();
 		$this->taxonomies    = new Taxonomies();
 		$this->terms         = new Terms();
@@ -255,6 +262,7 @@ class Rest extends Rest_Controller_Base {
 		$this->site_snapshot = new Site_Snapshot();
 		$this->entity        = new Entity();
 		$this->template_parts = new Template_Parts();
+		$this->block_actions = new Block_Actions();
 
 		// Only initialize WooCommerce endpoints if WooCommerce is active.
 		if ( function_exists( 'is_plugin_active' ) && \is_plugin_active( 'woocommerce/woocommerce.php' ) ) {
@@ -263,6 +271,7 @@ class Rest extends Rest_Controller_Base {
 			$this->coupons                = new Coupons();
 			$this->reports                = new Reports();
 			$this->woocommerce_categories = new WooCommerce_Categories();
+			$this->woocommerce_tags       = new WooCommerce_Tags();
 		}
 
 		$this->activity_log = new Activity_Log();
@@ -313,9 +322,6 @@ class Rest extends Rest_Controller_Base {
 		// Register core management endpoints.
 		$this->core->register_rest_routes();
 
-		// Register Gutenberg AI endpoints.
-		$this->gutenberg->register_rest_routes();
-
 		// Register post types endpoints.
 		$this->post_types->register_rest_routes();
 
@@ -336,6 +342,9 @@ class Rest extends Rest_Controller_Base {
 
 		// Register template parts endpoint.
 		$this->template_parts->register_rest_routes();
+
+		// Register block editor quick actions endpoint.
+		$this->block_actions->register_rest_routes();
 
 		// Register WooCommerce endpoints if WooCommerce is active.
 		if ( class_exists( 'WooCommerce' ) ) {
@@ -363,6 +372,11 @@ class Rest extends Rest_Controller_Base {
 			if ( $this->woocommerce_categories ) {
 				$this->woocommerce_categories->register_rest_routes();
 			}
+
+			// Register WooCommerce product tags management endpoints.
+			if ( $this->woocommerce_tags ) {
+				$this->woocommerce_tags->register_rest_routes();
+			}
 		}
 
 		// Register activity log endpoints.
@@ -377,19 +391,6 @@ class Rest extends Rest_Controller_Base {
 				'callback'            => array( $this, 'get_spam_comments' ),
 				'permission_callback' => function() {
 					return current_user_can( 'moderate_comments' );
-				},
-			)
-		);
-
-		// Register REST API routes for block functionality.
-		register_rest_route(
-			$this->namespace,
-			'/generate-content',
-			array(
-				'methods'             => 'POST',
-				'callback'            => array( $this, 'generate_content' ),
-				'permission_callback' => function() {
-					return current_user_can( 'edit_posts' );
 				},
 			)
 		);
@@ -531,108 +532,6 @@ class Rest extends Rest_Controller_Base {
 
 		return $response;
 	}
-
-	/**
-	 * Generate content callback for REST API
-	 *
-	 * @param \WP_REST_Request $request The REST request object.
-	 * @return \WP_REST_Response The REST response.
-	 */
-	public function generate_content( $request ) {
-		// Verify nonce.
-		if ( ! wp_verify_nonce( $request->get_param( 'nonce' ), 'sg_ai_studio_gutenberg_nonce' ) ) {
-			return new \WP_REST_Response(
-				array(
-					'success' => false,
-					'message' => esc_html__( 'Invalid security token', 'sg-ai-studio' ),
-				),
-				403
-			);
-		}
-
-		// Get post_id if provided.
-		$post_id = $request->get_param( 'post_id' );
-		if ( empty( $post_id ) ) {
-			$post_id = 0;
-		}
-
-		// Verify the user can upload files (generated blocks may embed AI images).
-		$auth_check = $this->verify_upload_authorization( $post_id );
-		if ( true !== $auth_check ) {
-			return $auth_check;
-		}
-
-		// Get prompt.
-		$prompt = sanitize_textarea_field( $request->get_param( 'prompt' ) );
-
-		if ( empty( $prompt ) ) {
-			return new \WP_REST_Response(
-				array(
-					'success' => false,
-					'message' => esc_html__( 'Prompt cannot be empty', 'sg-ai-studio' ),
-				),
-				400
-			);
-		}
-
-		// Add system prompt to instruct AI to format response as HTML.
-		$prompt = \sprintf(
-			"Create Gutenberg block(s) for: %s\n\nCRITICAL Rules - Follow EXACTLY:\n\n1. Return ONLY valid Gutenberg block markup\n2. Every block: opening comment (<!-- wp:blockname -->), HTML, closing comment (<!-- /wp:blockname -->)\n3. NEVER self-closing blocks (<!-- wp:blockname /-->)\n4. Match WordPress core block structure EXACTLY\n5. HTML classes must match the JSON attributes EXACTLY\n\n## Image Blocks (if needed):\n- Use image_generation tool to create images\n- Format:\n  <!-- wp:image {\"id\":1,\"sizeSlug\":\"large\"} -->\n  <figure class=\"wp-block-image size-large\"><img src=\"url\" alt=\"description\" class=\"wp-image-1\"/></figure>\n  <!-- /wp:image -->\n\n## Cover Blocks (if needed):\n- Use image_generation tool for background\n- Format EXACTLY like this:\n  <!-- wp:cover {\"url\":\"image-url\",\"id\":1,\"dimRatio\":50,\"align\":\"full\"} -->\n  <div class=\"wp-block-cover alignfull\"><img class=\"wp-block-cover__image-background wp-image-1\" alt=\"\" src=\"image-url\" data-object-fit=\"cover\"/><span aria-hidden=\"true\" class=\"wp-block-cover__background has-background-dim\"></span><div class=\"wp-block-cover__inner-container\">\n  <!-- Inner blocks here -->\n  </div></div>\n  <!-- /wp:cover -->\n- Key rules for cover:\n  * Use <img> tag, NOT background-image style\n  * dimRatio in JSON must match has-background-dim-XX class (or omit class if 50)\n  * Don't add color classes unless in JSON attributes\n  * Keep structure simple and clean\n\n## Standard Block Examples:\n\n<!-- wp:paragraph -->\n<p>Text here.</p>\n<!-- /wp:paragraph -->\n\n<!-- wp:heading {\"level\":2} -->\n<h2 class=\"wp-block-heading\">Heading</h2>\n<!-- /wp:heading -->\n\n<!-- wp:list -->\n<ul class=\"wp-block-list\"><li>Item</li></ul>\n<!-- /wp:list -->\n\n<!-- wp:columns -->\n<div class=\"wp-block-columns\"><!-- wp:column --><div class=\"wp-block-column\"></div><!-- /wp:column --></div>\n<!-- /wp:columns -->\n\n<!-- wp:group -->\n<div class=\"wp-block-group\"></div>\n<!-- /wp:group -->\n\n<!-- wp:buttons -->\n<div class=\"wp-block-buttons\"><!-- wp:button --><div class=\"wp-block-button\"><a class=\"wp-block-button__link wp-element-button\">Text</a></div><!-- /wp:button --></div>\n<!-- /wp:buttons -->\n\n## Important:\n- Copy standard WordPress block HTML structure EXACTLY\n- Don't invent classes not in WordPress core\n- JSON attributes must match HTML classes perfectly\n- Keep it simple and standard\n- No extra styling unless requested\n\nOutput ONLY the block markup, nothing else.",
-			$prompt
-		);
-
-		$auth_token = Helper::generate_ai_studio_token();
-
-		if ( false === $auth_token ) {
-			return new \WP_REST_Response(
-				array(
-					'success' => false,
-					'message' => __( 'Failed to generate authentication token.', 'sg-ai-studio' ),
-				),
-				500
-			);
-		}
-
-		try {
-			// Process request using Helper class.
-			$result = Helper::process_gutenberg_block_request( $prompt, $auth_token, '', '', $post_id );
-
-			if ( ! $result['success'] ) {
-				return new \WP_REST_Response(
-					array(
-						'success' => false,
-						'message' => $result['message'],
-					),
-					500
-				);
-			}
-
-			$result['reply'] = str_replace( array( '```html', '```' ), array( '', '' ), $result['reply'] );
-			$response_data = array(
-				'success' => true,
-				'data'    => $result['reply'],
-			);
-
-			// Add image data if any were generated.
-			if ( ! empty( $result['image_ids'] ) ) {
-				$response_data['image_ids'] = $result['image_ids'];
-			}
-			if ( ! empty( $result['images'] ) ) {
-				$response_data['images'] = $result['images'];
-			}
-
-			return new \WP_REST_Response( $response_data, 200 );
-		} catch ( \Exception $e ) {
-			return new \WP_REST_Response(
-				array(
-					'success' => false,
-					'message' => esc_html( $e->getMessage() ),
-				),
-				500
-			);
-		}
-	}
-
 
 	/**
 	 * Get spam comments from WordPress database

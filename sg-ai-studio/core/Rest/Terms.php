@@ -18,11 +18,13 @@ use SG_AI_Studio\Activity_Log\Activity_Log_Helper;
  * `rest_base`, because the two frequently differ and a caller that has only one
  * of them should not have to guess.
  *
- * Deletion is deliberately not supported. Terms have no trash, deletion is
- * immediate and permanent, and it silently unassigns the term from every post
- * and product that carried it with no revision trail. Both routes answer DELETE
- * with an explanatory 405 rather than a bare 404, so `rest_no_route` keeps
- * meaning exactly one thing: the taxonomy is not reachable.
+ * A term is deleted one at a time through the item route. Terms have no trash:
+ * the deletion is immediate and permanent and it unassigns the term from every
+ * post and product that carried it, so the route is gated on powermode and on
+ * the delete capability of the taxonomy itself, and the response reports what
+ * the deletion took with it. The collection route answers DELETE with an
+ * explanatory 405 rather than a bare 404, so `rest_no_route` keeps meaning
+ * exactly one thing: the taxonomy is not reachable.
  */
 class Terms extends Rest_Controller_Base {
 	use Taxonomy_Support;
@@ -63,13 +65,13 @@ class Terms extends Rest_Controller_Base {
 					'methods'             => 'DELETE',
 					'callback'            => array( $this, 'reject_term_delete' ),
 					'permission_callback' => array( $this, 'delete_permissions_check' ),
-					'description'         => 'Not supported. Terms cannot be deleted over this API.',
+					'description'         => 'Not supported. Terms are deleted one at a time through /terms/{id}.',
 				),
 				'schema' => array( $this, 'get_term_schema' ),
 			)
 		);
 
-		// Register endpoint for retrieving and updating a single term.
+		// Register endpoint for retrieving, updating and deleting a single term.
 		register_rest_route(
 			$this->namespace,
 			'/' . $this->base . '/(?P<taxonomy>[\w-]+)/terms/(?P<id>[\d]+)',
@@ -101,9 +103,21 @@ class Terms extends Rest_Controller_Base {
 				),
 				array(
 					'methods'             => 'DELETE',
-					'callback'            => array( $this, 'reject_term_delete' ),
+					'callback'            => array( $this, 'delete_term' ),
 					'permission_callback' => array( $this, 'delete_permissions_check' ),
-					'description'         => 'Not supported. Terms cannot be deleted over this API.',
+					'args'                => array(
+						'taxonomy' => array(
+							'description' => 'Taxonomy slug or rest_base (either is accepted).',
+							'type'        => 'string',
+							'required'    => true,
+						),
+						'id'       => array(
+							'description' => 'Unique identifier for the term.',
+							'type'        => 'integer',
+							'required'    => true,
+						),
+					),
+					'description'         => 'Permanently deletes a term. There is no trash for terms: the term is removed from every post and product that carried it, child terms move up to its parent, and none of it can be undone. The default term of a taxonomy cannot be deleted.',
 				),
 				'schema' => array( $this, 'get_term_schema' ),
 			)
@@ -704,7 +718,140 @@ class Terms extends Rest_Controller_Base {
 	}
 
 	/**
-	 * Reject a DELETE request on either term route
+	 * Delete a term
+	 *
+	 * The deletion is permanent and takes more with it than the term: every post
+	 * and product loses the assignment, and on a hierarchical taxonomy the child
+	 * terms move up to the deleted term's parent. Both are reported back, because
+	 * a caller that has just removed a tag from forty products should be able to
+	 * say so rather than discover it later.
+	 *
+	 * @param WP_REST_Request $request Full details about the request.
+	 * @return WP_REST_Response Response object on success.
+	 */
+	public function delete_term( $request ) {
+		// Deleting a term cannot be undone, so it is gated like every other
+		// destructive route in the plugin.
+		if ( ! get_option( 'sg_ai_studio_powermode', false ) ) {
+			return new WP_REST_Response(
+				array(
+					'success' => false,
+					'message' => __( 'Powermode is disabled. This operation is not allowed.', 'sg-ai-studio' ),
+				),
+				412
+			);
+		}
+
+		$key      = $request['taxonomy'];
+		$taxonomy = $this->resolve_taxonomy( $key );
+
+		if ( ! $taxonomy ) {
+			return $this->taxonomy_not_visible_response( $key );
+		}
+
+		// The capability checked upstream covers the route area as a whole and is
+		// the same for every taxonomy, so the taxonomy's own delete capability is
+		// checked here: product terms, for instance, are a WooCommerce capability
+		// that an editor who may manage ordinary categories does not hold.
+		if ( ! current_user_can( $taxonomy->cap->delete_terms ) ) {
+			return new WP_REST_Response(
+				array(
+					'success' => false,
+					'code'    => 'rest_forbidden',
+					'message' => __( 'This needs an administrator.', 'sg-ai-studio' ),
+				),
+				403
+			);
+		}
+
+		$term_id = (int) $request['id'];
+		$term    = get_term( $term_id, $taxonomy->name );
+
+		if ( is_wp_error( $term ) || ! $term ) {
+			return $this->term_not_found_response( $taxonomy );
+		}
+
+		// Core refuses to delete a default term by returning a falsy 0, which is
+		// indistinguishable from a failure, so the case is caught here where it can
+		// still be explained.
+		if ( $this->is_default_term( $term ) ) {
+			return new WP_REST_Response(
+				array(
+					'success' => false,
+					'code'    => 'term_is_default',
+					'message' => sprintf(
+						/* translators: 1: term name, 2: taxonomy slug. */
+						__( '"%1$s" is the default term of the "%2$s" taxonomy and cannot be deleted. Make a different term the default first.', 'sg-ai-studio' ),
+						$term->name,
+						$taxonomy->name
+					),
+				),
+				409
+			);
+		}
+
+		$previous = $this->prepare_term_for_response( $term );
+
+		// Only the direct children move up; deeper descendants keep their parent.
+		$children = $taxonomy->hierarchical
+			? get_terms(
+				array(
+					'taxonomy'   => $taxonomy->name,
+					'parent'     => $term_id,
+					'hide_empty' => false,
+					'fields'     => 'ids',
+				)
+			)
+			: array();
+
+		$children = is_wp_error( $children ) ? array() : $children;
+
+		$result = wp_delete_term( $term_id, $taxonomy->name );
+
+		if ( is_wp_error( $result ) ) {
+			return new WP_REST_Response(
+				array(
+					'success' => false,
+					'code'    => $result->get_error_code(),
+					'message' => $result->get_error_message(),
+				),
+				400
+			);
+		}
+
+		if ( ! $result ) {
+			return new WP_REST_Response(
+				array(
+					'success' => false,
+					'code'    => 'term_delete_failed',
+					'message' => __( 'The term could not be deleted.', 'sg-ai-studio' ),
+				),
+				500
+			);
+		}
+
+		Activity_Log_Helper::add_log_entry(
+			'Taxonomies',
+			/* translators: 1: term name, 2: term ID, 3: taxonomy slug. */
+			sprintf( __( 'Term Deleted: %1$s (ID: %2$d) in %3$s', 'sg-ai-studio' ), $previous['name'], $term_id, $taxonomy->name )
+		);
+
+		$this->purge_caches();
+
+		return new WP_REST_Response(
+			array(
+				'success'    => true,
+				'message'    => __( 'The term has been permanently deleted.', 'sg-ai-studio' ),
+				'unassigned' => $previous['count'],
+				'reparented' => count( $children ),
+				'data'       => $previous,
+			),
+			200
+		);
+	}
+
+	/**
+	 * Reject a DELETE request on the term collection route
 	 *
 	 * @return WP_REST_Response
 	 */
@@ -712,8 +859,8 @@ class Terms extends Rest_Controller_Base {
 		return new WP_REST_Response(
 			array(
 				'success' => false,
-				'code'    => 'term_delete_not_supported',
-				'message' => __( 'Terms cannot be deleted over this API. There is no trash for terms: deletion is immediate and permanent, it silently unassigns the term from every post and product that carried it, and it leaves no revision trail. Delete the term from the Admin menus if that is genuinely intended.', 'sg-ai-studio' ),
+				'code'    => 'term_bulk_delete_not_supported',
+				'message' => __( 'A whole taxonomy cannot be emptied in one call. Delete terms one at a time with DELETE on the term itself, at /terms/{id}.', 'sg-ai-studio' ),
 			),
 			405
 		);

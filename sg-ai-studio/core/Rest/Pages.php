@@ -994,7 +994,7 @@ class Pages extends Rest_Controller_Base {
 			if ( $response->is_error() || ! $response->get_data()['success'] ) {
 				$errors[ $key ] = $response->get_data();
 			} else {
-				$results[ $key ] = $response->get_data()['data'];
+				$results[ $key ] = $this->get_batch_item_result( $response );
 			}
 		}
 
@@ -1012,8 +1012,8 @@ class Pages extends Rest_Controller_Base {
 			array(
 				'success' => $success,
 				'data'    => array(
-					'created' => $results,
-					'errors'  => $errors,
+					'created' => array_values( $results ),
+					'errors'  => $this->get_batch_error_list( $errors ),
 				),
 			),
 			$success ? 201 : 207
@@ -1054,7 +1054,7 @@ class Pages extends Rest_Controller_Base {
 			if ( $response->is_error() || ! $response->get_data()['success'] ) {
 				$errors[ $key ] = $response->get_data();
 			} else {
-				$results[ $key ] = $response->get_data()['data'];
+				$results[ $key ] = $this->get_batch_item_result( $response );
 			}
 		}
 
@@ -1072,8 +1072,8 @@ class Pages extends Rest_Controller_Base {
 			array(
 				'success' => $success,
 				'data'    => array(
-					'updated' => $results,
-					'errors'  => $errors,
+					'updated' => array_values( $results ),
+					'errors'  => $this->get_batch_error_list( $errors ),
 				),
 			),
 			$success ? 200 : 207

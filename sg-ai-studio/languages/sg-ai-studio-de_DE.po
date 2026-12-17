@@ -2526,3 +2526,582 @@ msgstr "Einige Dateien konnten nicht hochgeladen werden. Versuchen Sie es erneut
 
 msgid "The AI Agent chat is not available on this page. Please reload and try again."
 msgstr "Der AI Agent-Chat ist auf dieser Seite nicht verfügbar. Bitte laden Sie die Seite neu und versuchen Sie es erneut."
+
+msgid "\"%1$s\" is the default term of the \"%2$s\" taxonomy and cannot be deleted. Make a different term the default first."
+msgstr "\"%1$s\" ist der Standardbegriff der Taxonomie \"%2$s\" und kann nicht gelöscht werden. Legen Sie zuerst einen anderen Begriff als Standard fest."
+
+msgid "The term could not be deleted."
+msgstr "Der Begriff konnte nicht gelöscht werden."
+
+msgid "The term has been permanently deleted."
+msgstr "Der Begriff wurde endgültig gelöscht."
+
+msgid "A whole taxonomy cannot be emptied in one call. Delete terms one at a time with DELETE on the term itself, at /terms/{id}."
+msgstr "Eine ganze Taxonomie kann nicht mit einem einzigen Aufruf geleert werden. Löschen Sie die Begriffe einzeln mit DELETE auf dem Begriff selbst, unter /terms/{id}."
+
+msgid "The default product category cannot be deleted. Please make a different category the default first."
+msgstr "Die Standard-Produktkategorie kann nicht gelöscht werden. Legen Sie zuerst eine andere Kategorie als Standard fest."
+
+msgid "Term Deleted: %1$s (ID: %2$d) in %3$s"
+msgstr "Begriff gelöscht: %1$s (ID: %2$d) in %3$s"
+
+msgid "Invalid WooCommerce product tag ID."
+msgstr "Ungültige WooCommerce-Produkt-Schlagwort-ID."
+
+msgid "The WooCommerce product tag could not be deleted."
+msgstr "Das WooCommerce-Produkt-Schlagwort konnte nicht gelöscht werden."
+
+msgid "The WooCommerce product tag has been permanently deleted."
+msgstr "Das WooCommerce-Produkt-Schlagwort wurde dauerhaft gelöscht."
+
+msgid "WooCommerce Product Tag Deleted: %1$s (ID: %2$d)"
+msgstr "WooCommerce-Produkt-Schlagwort gelöscht: %1$s (ID: %2$d)"
+
+msgid "**Hi! What would you like to edit or improve?**"
+msgstr "**Hallo! Was möchten Sie bearbeiten oder verbessern?**"
+
+msgid "Add a call-to-action button"
+msgstr "Call-to-Action-Button hinzufügen"
+
+msgid "Add a column with matching content"
+msgstr "Spalte mit passendem Inhalt hinzufügen"
+
+msgid "Add an intro paragraph above"
+msgstr "Einleitungsabsatz darüber hinzufügen"
+
+msgid "Add a secondary button"
+msgstr "Sekundären Button hinzufügen"
+
+msgid "Add a supporting paragraph below"
+msgstr "Ergänzenden Absatz darunter hinzufügen"
+
+msgid "Add more breathing room"
+msgstr "Mehr Weißraum hinzufügen"
+
+msgid "Add more items"
+msgstr "Weitere Elemente hinzufügen"
+
+msgid "Add new section"
+msgstr "Neuen Abschnitt hinzufügen"
+
+msgid "AI Edit"
+msgstr "KI-Bearbeitung"
+
+msgid "AI Editing"
+msgstr "KI-Bearbeitung"
+
+msgid "A sale date needs a sale_price. Send sale_price in the same request or set it first."
+msgstr "Ein Angebotsdatum erfordert einen sale_price. Senden Sie sale_price in derselben Anfrage oder legen Sie ihn zuerst fest."
+
+msgid "A term cannot be its own parent."
+msgstr "Ein Begriff kann nicht sein eigenes übergeordnetes Element sein."
+
+msgid "Attributes updated without regenerated markup; generated classes may be stale."
+msgstr "Attribute ohne neu generiertes Markup aktualisiert; generierte Klassen sind möglicherweise veraltet."
+
+msgid "Block has no innerBlocks."
+msgstr "Der Block hat keine innerBlocks."
+
+msgid "Block templates are not supported."
+msgstr "Block-Templates werden nicht unterstützt."
+
+msgid "Block templates not supported."
+msgstr "Block-Templates nicht unterstützt."
+
+msgid "Change page layout"
+msgstr "Seitenlayout ändern"
+
+msgid "Change page Layout"
+msgstr "Seitenlayout ändern"
+
+msgid "Circular parent relationship detected. A term cannot be a descendant of itself."
+msgstr "Zirkuläre Eltern-Beziehung erkannt. Ein Begriff kann kein Nachfahre von sich selbst sein."
+
+msgid "Create a new page"
+msgstr "Neue Seite erstellen"
+
+msgid "Create full page"
+msgstr "Vollständige Seite erstellen"
+
+msgid "date_on_sale_to must not be before date_on_sale_from."
+msgstr "date_on_sale_to darf nicht vor date_on_sale_from liegen."
+
+msgid "Describe the changes you want to make, or pick a Quick Action below to get started."
+msgstr "Beschreiben Sie die gewünschten Änderungen oder wählen Sie unten eine Schnellaktion, um zu beginnen."
+
+msgid "Edit &#8220;%s&#8221; with the AI Site Editor"
+msgstr "&#8222;%s&#8220; mit dem AI Site Editor bearbeiten"
+
+msgid "Edit this image"
+msgstr "Dieses Bild bearbeiten"
+
+msgid "Entity has been modified since you last fetched it. Please refresh and retry."
+msgstr "Die Entität wurde seit dem letzten Abruf geändert. Bitte aktualisieren Sie sie und versuchen Sie es erneut."
+
+msgid "Entity not found."
+msgstr "Entität nicht gefunden."
+
+msgid "Entity patched: %s %s (Operations: %d)"
+msgstr "Entität geändert: %s %s (Operationen: %d)"
+
+msgid "Expand with more detail"
+msgstr "Mit mehr Details erweitern"
+
+msgid "Explain what this block does"
+msgstr "Funktion dieses Blocks erklären"
+
+msgid "Fix grammar and clarity"
+msgstr "Grammatik und Verständlichkeit verbessern"
+
+msgid "Give it a contrasting background"
+msgstr "Kontrastreichen Hintergrund verwenden"
+
+msgid "Give me 5 alternatives"
+msgstr "5 Alternativen vorschlagen"
+
+msgid "Have something else in mind? Describe it below."
+msgstr "Haben Sie etwas anderes im Sinn? Beschreiben Sie es unten."
+
+msgid "If-Match header is required for template part updates."
+msgstr "Der If-Match-Header ist für Aktualisierungen von Template-Teilen erforderlich."
+
+msgid "Improve the copy on this page"
+msgstr "Texte dieser Seite verbessern"
+
+msgid "Index %d does not exist in path %s."
+msgstr "Index %d existiert im Pfad %s nicht."
+
+msgid "insert_after requires blocks array."
+msgstr "insert_after erfordert ein blocks-Array."
+
+msgid "insert_before requires blocks array."
+msgstr "insert_before erfordert ein blocks-Array."
+
+msgid "insert_child requires blocks array."
+msgstr "insert_child erfordert ein blocks-Array."
+
+msgid "Invalid date in %s. Use ISO 8601, e.g. 2026-11-30 or 2026-11-30T23:59:59."
+msgstr "Ungültiges Datum in %s. Verwenden Sie ISO 8601, z. B. 2026-11-30 oder 2026-11-30T23:59:59."
+
+msgid "Invalid entity type."
+msgstr "Ungültiger Entitätstyp."
+
+msgid "Invalid object ID."
+msgstr "Ungültige Objekt-ID."
+
+msgid "Invalid parent term ID for this taxonomy."
+msgstr "Ungültige ID des übergeordneten Begriffs für diese Taxonomie."
+
+msgid "Invalid path segment: %s"
+msgstr "Ungültiges Pfadsegment: %s"
+
+msgid "Invalid post type."
+msgstr "Ungültiger Beitragstyp."
+
+msgid "Is my site ready to launch?"
+msgstr "Ist meine Website bereit für den Start?"
+
+msgid "Link it to the most relevant page"
+msgstr "Mit der relevantesten Seite verlinken"
+
+msgid "Make each item shorter"
+msgstr "Jedes Element kürzen"
+
+msgid "Make it full screen"
+msgstr "Als Vollbild darstellen"
+
+msgid "Make it shorter"
+msgstr "Kürzer fassen"
+
+msgid "Make the columns consistent"
+msgstr "Spalten einheitlich gestalten"
+
+msgid "Make the text easier to read"
+msgstr "Text leichter lesbar machen"
+
+msgid "Make this page easier to scan"
+msgstr "Diese Seite übersichtlicher gestalten"
+
+msgid "move requires from and to paths."
+msgstr "move erfordert die Pfade from und to."
+
+msgid "No revisions available for theme-only template parts."
+msgstr "Für Template-Teile, die nur im Theme existieren, sind keine Revisionen verfügbar."
+
+msgid "No such term in the \"%s\" taxonomy. The term may belong to a different taxonomy."
+msgstr "Dieser Begriff existiert in der Taxonomie \"%s\" nicht. Der Begriff gehört möglicherweise zu einer anderen Taxonomie."
+
+msgid "No updatable fields were provided. Send at least one of name, slug, description or parent."
+msgstr "Es wurden keine aktualisierbaren Felder angegeben. Senden Sie mindestens eines der Felder name, slug, description oder parent."
+
+msgid "Operation is missing the \"op\" field."
+msgstr "Bei der Operation fehlt das Feld \"op\"."
+
+msgid "Page Moved to Trash: %1$s (ID: %2$d)"
+msgstr "Seite in den Papierkorb verschoben: %1$s (ID: %2$d)"
+
+msgid "Page Permanently Deleted: %1$s (ID: %2$d)"
+msgstr "Seite endgültig gelöscht: %1$s (ID: %2$d)"
+
+msgid "Path must start with \"blocks\"."
+msgstr "Der Pfad muss mit \"blocks\" beginnen."
+
+msgid "Please provide at least one theme stylesheet."
+msgstr "Bitte geben Sie mindestens ein Theme-Stylesheet an."
+
+msgid "Polish and make items consistent"
+msgstr "Elemente überarbeiten und vereinheitlichen"
+
+msgid "Post Moved to Trash: %1$s (ID: %2$d)"
+msgstr "Beitrag in den Papierkorb verschoben: %1$s (ID: %2$d)"
+
+msgid "Post Permanently Deleted: %1$s (ID: %2$d)"
+msgstr "Beitrag endgültig gelöscht: %1$s (ID: %2$d)"
+
+msgid "Powermode is disabled. Template modifications are not allowed."
+msgstr "Power Mode ist deaktiviert. Änderungen an Templates sind nicht erlaubt."
+
+msgid "Power Mode • Appearance"
+msgstr "Power Mode • Darstellung"
+
+msgid "Quick Actions"
+msgstr "Schnellaktionen"
+
+msgid "Regenerated markup is %1$s but the block at this path is %2$s."
+msgstr "Das neu generierte Markup ist %1$s, aber der Block in diesem Pfad ist %2$s."
+
+msgid "Regenerated markup must contain exactly one block, found %d."
+msgstr "Das neu generierte Markup muss genau einen Block enthalten, gefunden: %d."
+
+msgid "Regenerate the background image"
+msgstr "Hintergrundbild neu generieren"
+
+msgid "Regenerate the image"
+msgstr "Bild neu generieren"
+
+msgid "Regenerate the images to fit my business"
+msgstr "Bilder passend zu meinem Unternehmen neu generieren"
+
+msgid "Regenerate this image"
+msgstr "Dieses Bild neu generieren"
+
+msgid "replace_block requires block object."
+msgstr "replace_block erfordert ein block-Objekt."
+
+msgid "Rewrite"
+msgstr "Umschreiben"
+
+msgid "Rewrite all columns"
+msgstr "Alle Spalten umschreiben"
+
+msgid "Rewrite as a benefit for the reader"
+msgstr "Als Nutzen für den Leser umschreiben"
+
+msgid "Rewrite the headline and text"
+msgstr "Überschrift und Text umschreiben"
+
+msgid "Rewrite the label to get more clicks"
+msgstr "Beschriftung für mehr Klicks umschreiben"
+
+msgid "Rewrite the text"
+msgstr "Text umschreiben"
+
+msgid "Rewrite this section"
+msgstr "Diesen Abschnitt umschreiben"
+
+msgid "Sale prices and sale dates cannot be set on a variable product. Set them on each of its variations instead."
+msgstr "Angebotspreise und Angebotsdaten können nicht für ein variables Produkt festgelegt werden. Legen Sie sie stattdessen für jede seiner Varianten fest."
+
+msgid "set_attr requires a path."
+msgstr "set_attr erfordert einen Pfad."
+
+msgid "set_attr requires attrs object."
+msgstr "set_attr erfordert ein attrs-Objekt."
+
+msgid "Simplify for easier reading"
+msgstr "Für leichteres Lesen vereinfachen"
+
+msgid "Split into columns"
+msgstr "In Spalten aufteilen"
+
+msgid "Styling & Colors"
+msgstr "Stil & Farben"
+
+msgid "Submit Anyway"
+msgstr "Trotzdem senden"
+
+msgid "Submitting now will stop the response from finishing. You may lose the rest of the answer."
+msgstr "Wenn Sie jetzt senden, wird die Antwort nicht fertiggestellt. Der Rest der Antwort kann verloren gehen."
+
+msgid "Suggestions"
+msgstr "Vorschläge"
+
+msgid "Template not found."
+msgstr "Template nicht gefunden."
+
+msgid "Template part database entry not found."
+msgstr "Datenbankeintrag des Template-Teils nicht gefunden."
+
+msgid "Template part has been modified. Please fetch the latest version."
+msgstr "Der Template-Teil wurde geändert. Bitte rufen Sie die neueste Version ab."
+
+msgid "Template part is already using the theme version."
+msgstr "Der Template-Teil verwendet bereits die Theme-Version."
+
+msgid "Template part not found."
+msgstr "Template-Teil nicht gefunden."
+
+msgid "Template Part Reverted: %s"
+msgstr "Template-Teil zurückgesetzt: %s"
+
+msgid "Template Part Revision Deleted: %1$s (Revision: %2$d)"
+msgstr "Revision des Template-Teils gelöscht: %1$s (Revision: %2$d)"
+
+msgid "Template Part Revision Restored: %1$s (Revision: %2$d)"
+msgstr "Revision des Template-Teils wiederhergestellt: %1$s (Revision: %2$d)"
+
+msgid "Template parts are only available in block themes."
+msgstr "Template-Teile sind nur in Block-Themes verfügbar."
+
+msgid "Template Part Updated: %s"
+msgstr "Template-Teil aktualisiert: %s"
+
+msgid "Templates are only available for block themes."
+msgstr "Templates sind nur für Block-Themes verfügbar."
+
+msgid "Term Created: %1$s (ID: %2$d) in %3$s"
+msgstr "Begriff erstellt: %1$s (ID: %2$d) in %3$s"
+
+msgid "Terms Assigned: %1$s on object %2$d (mode: %3$s, +%4$d, -%5$d)"
+msgstr "Begriffe zugewiesen: %1$s zu Objekt %2$d (Modus: %3$s, +%4$d, -%5$d)"
+
+msgid "Term Updated: %1$s (ID: %2$d) in %3$s"
+msgstr "Begriff aktualisiert: %1$s (ID: %2$d) in %3$s"
+
+msgid "The block was changed while the assistant was working, so the update was not applied."
+msgstr "Der Block wurde geändert, während der Assistent daran gearbeitet hat. Die Aktualisierung wurde daher nicht übernommen."
+
+msgid "These term IDs do not exist in the \"%2$s\" taxonomy: %1$s."
+msgstr "Diese Begriffs-IDs existieren in der Taxonomie \"%2$s\" nicht: %1$s."
+
+msgid "The taxonomy \"%1$s\" is not registered on the \"%2$s\" post type, so its terms cannot be assigned here."
+msgstr "Die Taxonomie \"%1$s\" ist für den Beitragstyp \"%2$s\" nicht registriert, daher können ihre Begriffe hier nicht zugewiesen werden."
+
+msgid "The taxonomy \"%1$s\" is not registered on the \"%2$s\" post type, so nothing can be assigned from it."
+msgstr "Die Taxonomie \"%1$s\" ist für den Beitragstyp \"%2$s\" nicht registriert, daher kann daraus nichts zugewiesen werden."
+
+msgid "The taxonomy \"%s\" is not visible over the REST API. It may not exist, or it may exist without show_in_rest enabled. A developer can confirm which."
+msgstr "Die Taxonomie \"%s\" ist über die REST API nicht sichtbar. Sie existiert möglicherweise nicht oder existiert ohne aktiviertes show_in_rest. Ein Entwickler kann klären, was zutrifft."
+
+msgid "The template part could not be deleted."
+msgstr "Der Template-Teil konnte nicht gelöscht werden."
+
+msgid "The term already exists in this taxonomy. The existing term is returned so it can be used as is."
+msgstr "Der Begriff existiert bereits in dieser Taxonomie. Der vorhandene Begriff wird zurückgegeben, sodass er unverändert verwendet werden kann."
+
+msgid "The term name cannot be empty."
+msgstr "Der Name des Begriffs darf nicht leer sein."
+
+msgid "The update could not be applied to the block."
+msgstr "Die Aktualisierung konnte nicht auf den Block angewendet werden."
+
+msgid "This needs an administrator."
+msgstr "Dafür ist ein Administrator erforderlich."
+
+msgid "This product is not a variable product and has no variations."
+msgstr "Dieses Produkt ist kein variables Produkt und hat keine Varianten."
+
+msgid "This request needs a signed-in user."
+msgstr "Diese Anfrage erfordert einen angemeldeten Benutzer."
+
+msgid "Turn into a bulleted list"
+msgstr "In eine Aufzählung umwandeln"
+
+msgid "Unknown"
+msgstr "Unbekannt"
+
+msgid "Unknown operation: %s"
+msgstr "Unbekannte Operation: %s"
+
+msgid "Updating block"
+msgstr "Aktualisiert den Block"
+
+msgid "What did you build for me?"
+msgstr "Was wurde für mich erstellt?"
+
+msgid "What is this page missing?"
+msgstr "Was fehlt dieser Seite?"
+
+msgid "What pages is my site missing?"
+msgstr "Welche Seiten fehlen meiner Website?"
+
+msgid "Write alt text"
+msgstr "Alternativtext schreiben"
+
+msgid "Write alt text for all images"
+msgstr "Alternativtext für alle Bilder schreiben"
+
+msgid "Write captions for all images"
+msgstr "Bildunterschriften für alle Bilder schreiben"
+
+msgid "Your AI Site Generation Summary is loaded. I already know your business details, so you don't need to repeat them."
+msgstr "Ihre Zusammenfassung der KI-Website-Generierung wurde geladen. Ich kenne Ihre Unternehmensdaten bereits, Sie müssen sie also nicht wiederholen."
+
+msgid "Your site is ready. What would you like to change first?"
+msgstr "Ihre Website ist fertig. Was möchten Sie zuerst ändern?"
+
+msgid "Add 2-3 more relevant items to the selected list, in the same style."
+msgstr "Fügen Sie der ausgewählten Liste 2-3 weitere relevante Elemente im gleichen Stil hinzu."
+
+msgid "Add a call-to-action button to the selected cover section, below the text. Write a label that fits and link it to the most relevant page on this site."
+msgstr "Fügen Sie dem ausgewählten Cover-Abschnitt unter dem Text einen Call-to-Action-Button hinzu. Schreiben Sie eine passende Beschriftung und verlinken Sie ihn mit der relevantesten Seite dieser Website."
+
+msgid "Add a secondary button next to the selected one, using the theme's outline style. Write a label that complements the first one and link it to the most relevant page."
+msgstr "Fügen Sie neben dem ausgewählten Button einen sekundären Button im Outline-Stil des Themes hinzu. Schreiben Sie eine Beschriftung, die die des ersten ergänzt, und verlinken Sie ihn mit der relevantesten Seite."
+
+msgid "Add a short paragraph directly above the selected gallery that introduces it, consistent with the rest of the page."
+msgstr "Fügen Sie direkt über der ausgewählten Galerie einen kurzen Absatz hinzu, der sie einleitet und zum Rest der Seite passt."
+
+msgid "Add a short paragraph directly below the selected heading that supports it, consistent with the rest of the page."
+msgstr "Fügen Sie direkt unter der ausgewählten Überschrift einen kurzen Absatz hinzu, der sie unterstützt und zum Rest der Seite passt."
+
+msgid "Add one more column to the selected columns block, with content that matches the structure and style of the existing columns."
+msgstr "Fügen Sie dem ausgewählten Spalten-Block eine weitere Spalte hinzu, deren Inhalt der Struktur und dem Stil der vorhandenen Spalten entspricht."
+
+msgid "Based on my business and the site generation summary, tell me which pages my site is missing (for example Contact, Privacy Policy, Services). Do not create anything until I pick."
+msgstr "Sagen Sie mir auf Grundlage meines Unternehmens und der Zusammenfassung der Website-Generierung, welche Seiten meiner Website fehlen (zum Beispiel Kontakt, Datenschutzerklärung, Leistungen). Erstellen Sie nichts, bevor ich eine Auswahl treffe."
+
+msgid "Check whether my site is ready to launch: missing pages, placeholder content, empty contact details, site title and tagline. List what is missing and offer to fix each item. Do not change anything yet."
+msgstr "Prüfen Sie, ob meine Website bereit für den Start ist: fehlende Seiten, Platzhalterinhalte, leere Kontaktdaten, Website-Titel und Untertitel. Listen Sie auf, was fehlt, und bieten Sie an, jeden Punkt zu beheben. Ändern Sie noch nichts."
+
+msgid "Convert the selected paragraph into a bulleted list. One point per item, keep the meaning."
+msgstr "Wandeln Sie den ausgewählten Absatz in eine Aufzählung um. Ein Punkt pro Element, behalten Sie die Bedeutung bei."
+
+msgid "Expand the selected paragraph with more useful detail, consistent with the rest of the page. Roughly double the length."
+msgstr "Erweitern Sie den ausgewählten Absatz um weitere nützliche Details, passend zum Rest der Seite. Verdoppeln Sie ungefähr die Länge."
+
+msgid "Explain what the selected block is and what I can do with it. Do not change anything."
+msgstr "Erklären Sie, was der ausgewählte Block ist und was ich damit tun kann. Ändern Sie nichts."
+
+msgid "Fix the grammar, spelling and clarity of the selected paragraph. Keep the meaning, tone and length."
+msgstr "Korrigieren Sie Grammatik, Rechtschreibung und Verständlichkeit des ausgewählten Absatzes. Behalten Sie Bedeutung, Ton und Länge bei."
+
+msgid "Generate a new background image for the selected cover section that fits its text. Keep the overlay and layout."
+msgstr "Generieren Sie ein neues Hintergrundbild für den ausgewählten Cover-Abschnitt, das zu seinem Text passt. Behalten Sie Overlay und Layout bei."
+
+msgid "Generate a new image for the selected media & text block that fits its text. Keep the aspect ratio."
+msgstr "Generieren Sie ein neues Bild für den ausgewählten Medien-und-Text-Block, das zu seinem Text passt. Behalten Sie das Seitenverhältnis bei."
+
+msgid "Generate a new image to replace the selected one. Keep the same subject, style and aspect ratio, and fit it to the surrounding content."
+msgstr "Generieren Sie ein neues Bild, das das ausgewählte ersetzt. Behalten Sie Motiv, Stil und Seitenverhältnis bei und passen Sie es an den umgebenden Inhalt an."
+
+msgid "Give me a short overview of the site you just built for me: which pages it has and what each one is for. Then tell me the first 3 things worth customizing. Do not change anything."
+msgstr "Geben Sie mir einen kurzen Überblick über die Website, die Sie gerade für mich erstellt haben: welche Seiten sie hat und wofür jede gedacht ist. Nennen Sie mir dann die ersten 3 Dinge, die sich anzupassen lohnen. Ändern Sie nichts."
+
+msgid "Give the selected section a background color that contrasts with the sections around it. Use the theme palette and keep the text readable."
+msgstr "Geben Sie dem ausgewählten Abschnitt eine Hintergrundfarbe, die sich von den umgebenden Abschnitten abhebt. Verwenden Sie die Theme-Palette und achten Sie darauf, dass der Text lesbar bleibt."
+
+msgid "Help me build this page into a complete page. Ask me what the page is for and who it is for, then propose the sections it needs. Once I confirm, build all sections on this page, keeping any content that is already here."
+msgstr "Helfen Sie mir, diese Seite zu einer vollständigen Seite auszubauen. Fragen Sie mich, wofür die Seite gedacht ist und an wen sie sich richtet, und schlagen Sie dann die benötigten Abschnitte vor. Sobald ich bestätige, erstellen Sie alle Abschnitte auf dieser Seite und behalten vorhandene Inhalte bei."
+
+msgid "Improve the copy on this page for clarity, flow and persuasiveness. Keep the meaning, the structure and the layout. Change text only."
+msgstr "Verbessern Sie die Texte dieser Seite in Bezug auf Klarheit, Lesefluss und Überzeugungskraft. Behalten Sie Bedeutung, Struktur und Layout bei. Ändern Sie nur den Text."
+
+msgid "Improve the readability of the text in the selected cover section by adjusting the overlay opacity or the text color. Use the theme palette. Do not change the text."
+msgstr "Verbessern Sie die Lesbarkeit des Textes im ausgewählten Cover-Abschnitt, indem Sie die Deckkraft des Overlays oder die Textfarbe anpassen. Verwenden Sie die Theme-Palette. Ändern Sie den Text nicht."
+
+msgid "Increase the padding of the selected section by one step on the theme's spacing scale."
+msgstr "Erhöhen Sie den Innenabstand des ausgewählten Abschnitts um eine Stufe auf der Abstandsskala des Themes."
+
+msgid "I want to add a new section to this page. Ask me what it should contain and where it should go, then add it in the same style as the rest of the page."
+msgstr "Ich möchte dieser Seite einen neuen Abschnitt hinzufügen. Fragen Sie mich, was er enthalten und wo er stehen soll, und fügen Sie ihn dann im gleichen Stil wie den Rest der Seite hinzu."
+
+msgid "I want to create a new page. Ask me what the page is for, then create it as a draft. Do not modify the page currently open."
+msgstr "Ich möchte eine neue Seite erstellen. Fragen Sie mich, wofür die Seite gedacht ist, und erstellen Sie sie dann als Entwurf. Ändern Sie nicht die aktuell geöffnete Seite."
+
+msgid "I want to edit the selected image. Ask me what to change."
+msgstr "Ich möchte das ausgewählte Bild bearbeiten. Fragen Sie mich, was geändert werden soll."
+
+msgid "Link the selected button to the most relevant page on this site based on its label. Pick from the site's existing pages and tell me which one you chose."
+msgstr "Verlinken Sie den ausgewählten Button anhand seiner Beschriftung mit der relevantesten Seite dieser Website. Wählen Sie aus den vorhandenen Seiten der Website und sagen Sie mir, welche Sie gewählt haben."
+
+msgid "Make the columns in the selected block consistent: same structure and similar text length. Keep the meaning of each."
+msgstr "Gestalten Sie die Spalten im ausgewählten Block einheitlich: gleiche Struktur und ähnliche Textlänge. Behalten Sie die Bedeutung jeder Spalte bei."
+
+msgid "Make the selected cover section full screen height."
+msgstr "Stellen Sie den ausgewählten Cover-Abschnitt auf volle Bildschirmhöhe ein."
+
+msgid "Make the selected paragraph about half as long. Keep the key message."
+msgstr "Kürzen Sie den ausgewählten Absatz auf etwa die Hälfte. Behalten Sie die Kernaussage bei."
+
+msgid "Make this page easier to scan. Keep the content and the layout. Split long paragraphs, add subheadings where the topic changes and turn enumerations into lists."
+msgstr "Gestalten Sie diese Seite übersichtlicher. Behalten Sie Inhalt und Layout bei. Teilen Sie lange Absätze auf, fügen Sie Zwischenüberschriften ein, wo das Thema wechselt, und wandeln Sie Aufzählungen im Fließtext in Listen um."
+
+msgid "Polish the selected list so all items are consistent in structure, tense, length and punctuation. Keep the meaning."
+msgstr "Überarbeiten Sie die ausgewählte Liste, sodass alle Elemente in Struktur, Zeitform, Länge und Zeichensetzung einheitlich sind. Behalten Sie die Bedeutung bei."
+
+msgid "Propose 2-3 different layout directions for this page (section order, column structure, hero style). Keep all existing content. Do not change anything until I pick one."
+msgstr "Schlagen Sie 2-3 verschiedene Layout-Richtungen für diese Seite vor (Reihenfolge der Abschnitte, Spaltenstruktur, Hero-Stil). Behalten Sie alle vorhandenen Inhalte bei. Ändern Sie nichts, bevor ich eine auswähle."
+
+msgid "Rearrange the content of the selected section into columns. Keep all content."
+msgstr "Ordnen Sie den Inhalt des ausgewählten Abschnitts in Spalten an. Behalten Sie den gesamten Inhalt bei."
+
+msgid "Regenerate the images on this page so they fit my business as described in the site generation summary. Keep their size and position."
+msgstr "Generieren Sie die Bilder auf dieser Seite neu, sodass sie zu meinem Unternehmen passen, wie in der Zusammenfassung der Website-Generierung beschrieben. Behalten Sie Größe und Position bei."
+
+msgid "Review this page and tell me which sections or content it is missing for its purpose. Do not change anything - list your suggestions and I will pick."
+msgstr "Prüfen Sie diese Seite und sagen Sie mir, welche Abschnitte oder Inhalte ihr für ihren Zweck fehlen. Ändern Sie nichts – listen Sie Ihre Vorschläge auf, und ich wähle aus."
+
+msgid "Rewrite all text in the selected section to be clearer and more compelling. Keep the layout, images and buttons."
+msgstr "Schreiben Sie den gesamten Text im ausgewählten Abschnitt klarer und überzeugender um. Behalten Sie Layout, Bilder und Buttons bei."
+
+msgid "Rewrite the headline and text inside the selected cover section to be clearer and more compelling. Keep the layout, buttons and image."
+msgstr "Schreiben Sie Überschrift und Text im ausgewählten Cover-Abschnitt klarer und überzeugender um. Behalten Sie Layout, Buttons und Bild bei."
+
+msgid "Rewrite the label of the selected button to be clearer and more action-driven. Keep it to 2-4 words."
+msgstr "Schreiben Sie die Beschriftung des ausgewählten Buttons klarer und handlungsorientierter um. Verwenden Sie 2-4 Wörter."
+
+msgid "Rewrite the selected heading so it states the benefit for the reader. Keep the heading level."
+msgstr "Schreiben Sie die ausgewählte Überschrift so um, dass sie den Nutzen für den Leser nennt. Behalten Sie die Überschriftenebene bei."
+
+msgid "Rewrite the selected paragraph in plain language with short sentences. Keep the meaning."
+msgstr "Schreiben Sie den ausgewählten Absatz in einfacher Sprache mit kurzen Sätzen um. Behalten Sie die Bedeutung bei."
+
+msgid "Rewrite the text in all columns of the selected block to be clearer and more compelling. Keep the structure."
+msgstr "Schreiben Sie den Text in allen Spalten des ausgewählten Blocks klarer und überzeugender um. Behalten Sie die Struktur bei."
+
+msgid "Rewrite the text in the selected block to be clearer and more compelling. Keep the meaning and structure."
+msgstr "Schreiben Sie den Text im ausgewählten Block klarer und überzeugender um. Behalten Sie Bedeutung und Struktur bei."
+
+msgid "Rewrite the text in the selected media & text block to be clearer and more compelling. Keep the image and layout."
+msgstr "Schreiben Sie den Text im ausgewählten Medien-und-Text-Block klarer und überzeugender um. Behalten Sie Bild und Layout bei."
+
+msgid "Shorten each item in the selected list. Keep the meaning of every item."
+msgstr "Kürzen Sie jedes Element der ausgewählten Liste. Behalten Sie die Bedeutung jedes Elements bei."
+
+msgid "Shorten the selected heading to 6 words or fewer. Keep the meaning and the heading level."
+msgstr "Kürzen Sie die ausgewählte Überschrift auf höchstens 6 Wörter. Behalten Sie Bedeutung und Überschriftenebene bei."
+
+msgid "Suggest 2-3 style directions for this page (color palette, typography, spacing, button style) that fit its content. Do not change anything until I pick one."
+msgstr "Schlagen Sie 2-3 Stilrichtungen für diese Seite vor (Farbpalette, Typografie, Abstände, Button-Stil), die zu ihrem Inhalt passen. Ändern Sie nichts, bevor ich eine auswähle."
+
+msgid "Suggest 5 alternative versions of the selected heading with different angles. Do not change the page until I pick one."
+msgstr "Schlagen Sie 5 alternative Versionen der ausgewählten Überschrift mit unterschiedlichen Ansätzen vor. Ändern Sie die Seite nicht, bevor ich eine auswähle."
+
+msgid "Write a short caption for every image in the selected gallery."
+msgstr "Schreiben Sie für jedes Bild in der ausgewählten Galerie eine kurze Bildunterschrift."
+
+msgid "Write descriptive alt text for every image in the selected gallery that does not have one."
+msgstr "Schreiben Sie einen beschreibenden Alternativtext für jedes Bild in der ausgewählten Galerie, das noch keinen hat."
+
+msgid "Write descriptive alt text for the background image of the selected cover section."
+msgstr "Schreiben Sie einen beschreibenden Alternativtext für das Hintergrundbild des ausgewählten Cover-Abschnitts."
+
+msgid "Write descriptive alt text for the image in the selected media & text block."
+msgstr "Schreiben Sie einen beschreibenden Alternativtext für das Bild im ausgewählten Medien-und-Text-Block."
+
+msgid "Write descriptive alt text for the selected image based on what it shows and the surrounding content."
+msgstr "Schreiben Sie einen beschreibenden Alternativtext für das ausgewählte Bild, basierend auf dem, was es zeigt, und dem umgebenden Inhalt."
+
+msgid "(no title)"
+msgstr "(kein Titel)"
